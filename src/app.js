@@ -23,6 +23,11 @@ const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
 const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const statusLabels = {open:'รอแก้ไข',pending:'รอตรวจ',rejected:'ส่งกลับแก้ไข',approved:'ผ่านแล้ว'};
 const categories = ['งานสี','งานไม้','งานกระเบื้อง','งานไฟฟ้า','งานประปา','งานแอร์'];
+const projectPhotos = [
+  {src:'assets/house-01.jpg',alt:'ภาพถ่ายบ้านตัวอย่างสีเทาพร้อมระเบียงและสนามหญ้า'},
+  {src:'assets/house-02.jpg',alt:'ภาพถ่ายบ้านตัวอย่างสองชั้นสีขาวท่ามกลางต้นไม้'},
+  {src:'assets/house-03.jpg',alt:'ภาพถ่ายบ้านตัวอย่างสไตล์โมเดิร์นสีน้ำตาลและดำ'}
+];
 const roomNames = ['ห้องนั่งเล่น','ห้องนอนใหญ่','ห้องน้ำ','ห้องครัว','ภายนอกบ้าน'];
 const main = document.querySelector('#main');
 const modal = document.querySelector('#modal');
@@ -78,8 +83,8 @@ const badge = status => `<span class="badge ${status}"><span aria-hidden="true">
 function counts(list) {return {all:list.length,open:list.filter(d=>d.status==='open'||d.status==='rejected').length,pending:list.filter(d=>d.status==='pending').length,approved:list.filter(d=>d.status==='approved').length,rejected:list.filter(d=>d.status==='rejected').length};}
 function statsHTML(list, projectMode = false) {
   const c=counts(list);
-  const cards = projectMode ? [['งานทั้งหมด',c.all,'รายการ','layers','','จุดตรวจทั้งหมดในโครงการ'],['รอแก้ไข',c.open,'รายการ','wrench','amber','รวมงานที่ส่งกลับแก้ไข'],['รอตรวจ',c.pending,'รายการ','clipboard','blue','พร้อมให้หัวหน้างานตรวจสอบ'],['ผ่านแล้ว',c.approved,'รายการ','checkCircle','green','ตรวจรับเรียบร้อยแล้ว']] : [['โครงการทั้งหมด',projects.length,'โครงการ','home','','บ้านที่คุณกำลังดูแล'],['รอแก้ไข',c.open,'รายการ','wrench','amber','รวมงานที่ส่งกลับแก้ไข'],['รอตรวจ',c.pending,'รายการ','clipboard','blue','พร้อมให้คุณตรวจรับงาน'],['ผ่านแล้ว',c.approved,'รายการ','checkCircle','green','อีกก้าวของบ้านที่พร้อมส่งมอบ']];
-  return `<section class="stats" aria-label="สรุปสถานะ">${cards.map(([label,value,unit,glyph,color,note])=>`<div class="stat"><div class="stat-top">${label}<span class="stat-icon ${color}">${icon(glyph)}</span></div><div class="stat-value">${value}<small>${unit}</small></div><span class="stat-note">${note}</span></div>`).join('')}</section>`;
+  const cards = projectMode ? [['งานทั้งหมด',c.all,'รายการ','layers',''],['รอแก้ไข',c.open,'รายการ','wrench','amber'],['รอตรวจ',c.pending,'รายการ','clipboard','blue'],['ผ่านแล้ว',c.approved,'รายการ','checkCircle','green']] : [['โครงการทั้งหมด',projects.length,'โครงการ','home',''],['รอแก้ไข',c.open,'รายการ','wrench','amber'],['รอตรวจ',c.pending,'รายการ','clipboard','blue'],['ผ่านแล้ว',c.approved,'รายการ','checkCircle','green']];
+  return `<section class="stats" aria-label="สรุปสถานะ">${cards.map(([label,value,unit,glyph,color])=>`<div class="stat"><div class="stat-top">${label}<span class="stat-icon ${color}">${icon(glyph)}</span></div><div class="stat-value">${value}<small>${unit}</small></div></div>`).join('')}</section>`;
 }
 function searchHTML(value,placeholder,kind) {return `<label class="search">${icon('search')}<input type="search" data-search="${kind}" value="${escapeHTML(value)}" placeholder="${placeholder}" aria-label="${placeholder}"></label>`;}
 function projectCardsHTML() {
@@ -89,7 +94,8 @@ function projectCardsHTML() {
   return list.map(p=>{
     const c=counts(defects.filter(d=>d.projectId===p.id));
     const percent=c.all?Math.round(c.approved/c.all*100):0;
-    return `<a class="project-card" href="#project/${p.id}" aria-label="เปิดโครงการ ${escapeHTML(p.name)}"><div class="project-art">${houseArt(p.tone)}<span class="project-art-label">${c.all && c.all===c.approved?'ตรวจครบแล้ว':'อยู่ระหว่างตรวจงาน'}</span></div><div class="project-body"><span class="project-id">PROJECT ${String(projects.indexOf(p)+1).padStart(2,'0')}</span><h3>${escapeHTML(p.name)}</h3><div class="project-meta">${icon('door')}${p.rooms.length} ห้อง / ตำแหน่ง <span class="separator">·</span> งานทั้งหมด ${c.all} รายการ</div><div class="project-progress"><div class="progress-label"><span>ความคืบหน้าการตรวจรับ</span><strong>${percent}%</strong></div><div class="progress-bar" role="progressbar" aria-label="งานผ่านแล้ว" aria-valuenow="${percent}" aria-valuemin="0" aria-valuemax="100"><i style="width:${percent}%"></i></div></div></div><div class="project-footer"><span><span class="status-dot"></span>รอตรวจ <b>${c.pending}</b> รายการ</span><span>ดูโครงการ ${icon('arrow').replace('<svg ','<svg class="arrow" style="display:inline-block;vertical-align:middle;margin-left:7px" ')}</span></div></a>`;
+    const photo=projectPhotos[p.tone % projectPhotos.length];
+    return `<a class="project-card" href="#project/${p.id}" aria-label="เปิดโครงการ ${escapeHTML(p.name)}"><div class="project-art"><img src="${photo.src}" alt="${photo.alt}" width="1200" height="800" loading="lazy" decoding="async"><span class="project-art-label">${c.all && c.all===c.approved?'ตรวจครบแล้ว':'อยู่ระหว่างตรวจงาน'}</span></div><div class="project-body"><span class="project-id">PROJECT ${String(projects.indexOf(p)+1).padStart(2,'0')}</span><h3>${escapeHTML(p.name)}</h3><div class="project-meta">${icon('door')}${p.rooms.length} ห้อง / ตำแหน่ง <span class="separator">·</span> งานทั้งหมด ${c.all} รายการ</div><div class="project-progress"><div class="progress-label"><span>ความคืบหน้าการตรวจรับ</span><strong>${percent}%</strong></div><div class="progress-bar" role="progressbar" aria-label="งานผ่านแล้ว" aria-valuenow="${percent}" aria-valuemin="0" aria-valuemax="100"><i style="width:${percent}%"></i></div></div></div><div class="project-footer"><span><span class="status-dot"></span>รอตรวจ <b>${c.pending}</b> รายการ</span><span>ดูโครงการ ${icon('arrow').replace('<svg ','<svg class="arrow" style="display:inline-block;vertical-align:middle;margin-left:7px" ')}</span></div></a>`;
   }).join('') + (list.length===0?emptyHTML('ไม่พบโครงการ','ลองค้นหาด้วยชื่ออื่น หรือสร้างโครงการใหม่','home'):'') + `<button class="add-card" data-action="new-project"><span class="add-circle">${icon('plus')}</span><strong>เริ่มดูแลบ้านหลังใหม่</strong><small>สร้างโครงการด้วยชื่อโครงการ / บ้าน</small></button>`;
 }
 function renderProjects() {

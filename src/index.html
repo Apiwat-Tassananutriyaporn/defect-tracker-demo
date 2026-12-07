@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#164e49">
+  <meta name="description" content="เดโมระบบติดตามงาน Defect สำหรับหัวหน้างาน">
+  <title>บ้านพร้อม · Defect Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">ข้ามไปเนื้อหา</a>
+  <aside class="sidebar" aria-label="เมนูหลัก">
+    <a href="#projects" class="brand"><span class="brand-icon" data-icon="home"></span><span>บ้านพร้อม<small>DEFECT TRACKER</small></span></a>
+    <div class="workspace-label">พื้นที่ทำงาน</div>
+    <nav>
+      <a href="#projects" class="nav-link" data-nav="projects"><span data-icon="grid"></span>โครงการทั้งหมด</a>
+      <a href="#review" class="nav-link" data-nav="review"><span data-icon="clipboard"></span>งานรอตรวจ<span class="nav-count" id="review-count">0</span></a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="demo-card"><span class="live-dot"></span>พื้นที่ทดลองใช้งาน<p>ลองสร้างและตรวจงานได้เลย<br>ข้อมูลจะเริ่มใหม่เมื่อรีเฟรช</p><button class="text-button" data-action="guide">วิธีใช้งานเดโม <span aria-hidden="true">↗</span></button></div>
+      <div class="user"><span class="avatar">ส</span><div><strong>สมชาย ใจดี</strong><small>หัวหน้างาน</small></div><span class="role-dot" title="มุมมองหัวหน้างาน"></span></div>
+    </div>
+  </aside>
+  <div class="shell">
+    <header class="topbar"><div id="breadcrumb">พื้นที่ทำงาน <span>/</span> โครงการทั้งหมด</div><span class="demo-badge">DEMO <span>· มุมมองหัวหน้างาน</span></span></header>
+    <main id="main" tabindex="-1"></main>
+    <footer class="page-footer"><span>บ้านพร้อม <span class="footer-dot">·</span> ดูแลงานทุกจุด ให้บ้านพร้อมส่งมอบ</span><span>ข้อมูลตัวอย่างสำหรับการสาธิต</span></footer>
+  </div>
+  <dialog id="modal" aria-labelledby="modal-title"></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

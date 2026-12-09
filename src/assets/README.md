@@ -10,3 +10,10 @@ Downloaded at 1200px width and stored locally so the demo has no runtime depende
 | house-03.jpg | vu anh | https://unsplash.com/photos/brown-and-black-wooden-house-TiVPTYCG_3E |
 
 License: https://unsplash.com/license
+
+## Interface font
+
+`fonts/NotoSansThai.ttf` is the variable Noto Sans Thai font (width and weight axes), stored locally for the supervisor interface. It is served from this project with no runtime request to a font service.
+
+- Source: https://github.com/google/fonts/tree/main/ofl/notosansthai
+- License: SIL Open Font License 1.1, included in `fonts/OFL.txt`.

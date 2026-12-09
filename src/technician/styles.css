@@ -1,0 +1,9 @@
+/* Reuse the supervisor theme; only technician-specific layout lives here. */
+.assignment-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:13px}
+.assignment-tags span{font-size:10px;padding:3px 8px;background:var(--green-soft);color:var(--green);border-radius:5px}
+.assignment-note{margin:0 0 22px;padding:13px 16px;background:var(--green-soft);border:1px solid #dce9e3;border-radius:9px;font-size:11px;color:var(--green);overflow-wrap:anywhere}
+.technician-projects .project-card{height:100%}
+.technician-projects .project-body{flex:1}
+.technician-projects .project-footer svg{width:15px;height:15px;vertical-align:middle}
+.work-heading-count{margin:0 0 20px;font-size:11px;color:var(--muted)}
+@media(max-width:600px){.assignment-note{font-size:11px}.technician-projects .project-art{height:155px}.detail-actions>div{flex-wrap:wrap}.detail-actions .btn{min-height:44px}}
